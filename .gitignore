@@ -1,0 +1,37 @@
+# Runtime data and generated outputs
+data/
+results/
+figures/
+logs/
+*.zarr/
+*.h5ad
+*.h5
+*.loom
+*.tif
+*.tiff
+*.svs
+*.ndpi
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.csv
+*.tsv
+*.xlsx
+*.npy
+*.npz
+*.pt
+*.pth
+*.bin
+*.ckpt
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Editors / OS
+.DS_Store
+*.swp
