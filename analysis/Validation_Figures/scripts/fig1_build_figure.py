@@ -19,7 +19,7 @@ from matplotlib.colors import Normalize
 from matplotlib.patches import Rectangle
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
 
-ROOT = "/path/to/histoviriomics/analysis/Validation_Figures"
+ROOT = "/data2/chenzhe/改稿工作区/Validation_Figures"
 SRC = os.path.join(ROOT, "source_data")
 FIG = os.path.join(ROOT, "figures")
 os.makedirs(FIG, exist_ok=True)
@@ -284,7 +284,7 @@ axA.text(5, 0.93, f"{med_pas*100:.1f}%", ha="center", va="bottom",
 axA.set_title("Per-gene RNA agreement", fontsize=7.4, loc="left", pad=2.5)
 
 # inset: observed rho histogram + permutation null
-axH = fig.add_axes(rect(76, 207.0, 36, 22.0))
+axH = fig.add_axes(rect(80, 198.0, 32, 31.0))
 axH.patch.set_alpha(0)
 axH.hist(A.spearman, bins=np.linspace(-0.3, 0.7, 33), density=True,
          color=PRED, alpha=0.82, edgecolor="white", linewidth=0.3)
@@ -292,6 +292,7 @@ axH.axvline(med_rho, color=MCOL["pas"], lw=0.9, ls="--")
 axH.set_xlim(-0.3, 0.7)
 axH.set_xticks([-0.2, 0.0, 0.2, 0.4, 0.6])
 axH.set_yticks([])
+axH.set_ylabel("gene density", fontsize=5.5, labelpad=0.5)
 axH.set_xlabel("Spearman $\\rho$ per gene", fontsize=5.8, labelpad=1)
 axH.tick_params(labelsize=5.5)
 axH.text(0.03, 0.95, f"median {med_rho:.3f}", transform=axH.transAxes,
@@ -299,21 +300,7 @@ axH.text(0.03, 0.95, f"median {med_rho:.3f}", transform=axH.transAxes,
 for s in ["top", "right"]:
     axH.spines[s].set_visible(False)
 
-axNull = fig.add_axes(rect(76, 192.0, 36, 9.0))
-axNull.patch.set_alpha(0)
-axNull.hist(AN.spearman, bins=np.linspace(-0.3, 0.7, 81), color="#BDBDBD",
-            edgecolor="#6E6E6E", linewidth=0.3)
-axNull.axvline(0, color="k", lw=0.6)
-axNull.set_xlim(-0.3, 0.7)
-axNull.set_xticks([])
-axNull.set_yticks([])
-axNull.tick_params(labelsize=5.5)
-axNull.text(0.98, 0.90, "permutation null", transform=axNull.transAxes,
-            ha="right", va="top", fontsize=5.5, color="0.30")
-for s in ["top", "right"]:
-    axNull.spines[s].set_visible(False)
-
-fig_text(76, 180.8,
+fig_text(80, 180.8,
          f"{len(A)} genes; {int(A.n.iloc[0]):,} spots\n"
          f"{n_bh}/{len(A)} genes BH q < 0.05\n"
          f"F1 {med_f1:.3f}; PAS {med_pas*100:.1f}%\n"
