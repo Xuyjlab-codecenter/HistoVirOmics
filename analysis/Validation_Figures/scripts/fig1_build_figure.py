@@ -105,7 +105,6 @@ def clean(ax, left=True, bottom=True, top=False, right=False, labelsize=6.2):
 # either the long form or a one-row-per-unit wide table, so the figure is
 # reproducible from whichever frozen export is present.
 A = pd.read_csv(os.path.join(SRC, "Fig1_A_RNA_per_gene_metrics.csv"))
-AN = pd.read_csv(os.path.join(SRC, "Fig1_A_RNA_permutation_null.csv"))
 B = pd.read_csv(os.path.join(SRC, "Fig1_B_RNA_class_summary.csv"))
 C = pd.read_csv(os.path.join(SRC, "Fig1_C_RNA_spatial_maps.csv"))
 D = pd.read_csv(os.path.join(SRC, "Fig1_D_RNA_cross_sample.csv"))
@@ -133,11 +132,6 @@ rank = A.measured_mean_logcpm.rank(method="first", ascending=False)
 A["expression_stratum"] = np.where(rank <= 50, "Top-50",
                                    np.where(rank > len(A) - 50, "Bottom-50",
                                             "Middle"))
-if "null_median" not in A.columns:
-    nm = AN.groupby("unit_label")["spearman"].median()
-    nq = AN.groupby("unit_label")["spearman"].quantile(0.95)
-    A["null_median"] = A.gene.map(nm)
-    A["null_q95"] = A.gene.map(nq)
 
 # ---- normalise panel B
 if "metric" in B.columns and "value" in B.columns:
@@ -207,15 +201,13 @@ if "measured_logFC" not in EL.columns:
     EL["predicted_logFC"] = EL["logfc_predicted"]
 
 # ---- QA gates: counts and headline values must match the frozen tables ----
-assert len(A) == 324 and len(AN) == 32400 and len(B) == 7 and len(C) == 64008
+assert len(A) == 324 and len(B) == 7 and len(C) == 64008
 assert len(D) == 16 and len(EM) == 4 and len(EL) == 1296
 assert len(F) == 240 and len(FS) == 3 and len(Hh) == 80
 med_rho = A.spearman.median()
 med_f1 = A.f1.median()
 med_pas = A.pas.median()
 n_bh = int((A.q_bh < 0.05).sum())
-null_med = A.null_median.median()
-null_q95 = A.null_q95.median()
 assert abs(med_rho - 0.22890249791823894) < 1e-9
 assert abs(med_f1 - 0.34478880279930013) < 1e-9
 assert abs(med_pas - 0.10233095863017119) < 1e-9
@@ -303,8 +295,7 @@ for s in ["top", "right"]:
 fig_text(80, 180.8,
          f"{len(A)} genes; {int(A.n.iloc[0]):,} spots\n"
          f"{n_bh}/{len(A)} genes BH q < 0.05\n"
-         f"F1 {med_f1:.3f}; PAS {med_pas*100:.1f}%\n"
-         f"null median {null_med:.4f}; q95 {null_q95:.3f}",
+         f"F1 {med_f1:.3f}; PAS {med_pas*100:.1f}%",
          fontsize=5.5, linespacing=1.22)
 panel_letter(fA[0], fA[1] + fA[3], "A")
 status_chip(fA[0] + fA[2], fA[1] + fA[3], "validated")
