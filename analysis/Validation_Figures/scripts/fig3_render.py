@@ -16,7 +16,7 @@ from matplotlib.colors import Normalize
 from matplotlib.cm import ScalarMappable
 from scipy.stats import pearsonr, spearmanr
 
-ROOT = "/path/to/histoviriomics/analysis/Validation_Figures"
+ROOT = "/data2/chenzhe/改稿工作区/Validation_Figures"
 SRC = os.path.join(ROOT, "source_data")
 FIG = os.path.join(ROOT, "figures")
 os.makedirs(FIG, exist_ok=True)
@@ -375,7 +375,7 @@ rc = read("Fig3_F_roi_rna_contrast.csv").copy()
 rc["delta_measured"] = pd.to_numeric(rc.delta_measured, errors="coerce")
 rc["delta_predicted"] = pd.to_numeric(rc.delta_predicted, errors="coerce")
 rc = rc.dropna(subset=["delta_measured", "delta_predicted"])
-axF3 = ax_mm(4, 64, 54, 40)
+axF3 = ax_mm(9, 64, 49, 40)
 axF3.hexbin(rc.delta_measured, rc.delta_predicted, gridsize=22,
             cmap="Blues", mincnt=1, linewidths=0.2, edgecolors="white")
 lim = np.nanpercentile(np.concatenate([rc.delta_measured.to_numpy(),
