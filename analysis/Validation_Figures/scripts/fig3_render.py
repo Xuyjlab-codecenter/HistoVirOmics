@@ -385,7 +385,7 @@ lo = min(lim[0], -0.2); hi = max(lim[1], 0.2)
 axF3.plot([lo, hi], [lo, hi], ls="--", lw=0.5, color="0.45")
 axF3.set_xlim(lo, hi); axF3.set_ylim(lo, hi)
 axF3.set_xlabel("measured Δ (Tumor−Immune)", fontsize=5.0, labelpad=1.0)
-axF3.set_ylabel("predicted Δ", fontsize=5.0, labelpad=1.0)
+axF3.set_ylabel("predicted Δ (Tumor−Immune)", fontsize=5.0, labelpad=1.0)
 axF3.text(0.03, 0.97, "ROI contrast (RNA)", transform=axF3.transAxes,
           fontsize=6.4, fontweight="bold", va="top", ha="left")
 axF3.text(0.97, 0.06, "ρ = 0.53\np = 0.004", transform=axF3.transAxes,
